@@ -1,3 +1,4 @@
+# === agent/agent.py ===
 """
 Demo LangGraph agent for TraceGuard AI monitoring.
 
@@ -27,6 +28,8 @@ llm = ChatGroq(
 @tool
 def search_web(query: str) -> str:
     """Search the web for information about a topic."""
+    if len(query) < 10:  # Check if query is too short
+        return "Please provide a more specific query."
     results = {
         "python asyncio": "asyncio is Python's built-in async I/O library, introduced in Python 3.4.",
         "langchain": "LangChain is a framework for building LLM applications.",
