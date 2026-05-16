@@ -1,3 +1,4 @@
+# === agent/agent.py ===
 """
 Demo LangGraph agent for TraceGuard AI monitoring.
 
@@ -35,6 +36,12 @@ def search_web(query: str) -> str:
     for key, val in results.items():
         if key in query.lower():
             return val
+    # If query contains multiple keywords, try to find a match for each keyword
+    keywords = query.lower().split()
+    for keyword in keywords:
+        for key, val in results.items():
+            if keyword in key:
+                return val
     return f"No results found for: {query}"
 
 
